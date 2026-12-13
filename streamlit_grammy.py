@@ -389,6 +389,7 @@ def show_data_collection():
             현재 대시보드에서는 General, Pop & Dance/Electronic, Rock, Metal & Alternative, R&B, Rap & Spoken Word Poetry 네 부문에서 Nominees & Winners에 오른 **아티스트 총 479명(팀)**에 대해서 구글 검색(위키피디아, 인터뷰 내용, IMDb, EthiniCelebs, 구글 이미지 등..)을 통해 인종 정보를 수집하고 분석을 진행하였다.
             """
         )
+
 # %% 6. 데이터 분석 챕터와 작은 예시
 # [챕터 구성] 예시는 Main 기준(2012~2026년, 현재 수집된 네 부문)입니다.
 # 실제 집계에는 기존 build_tables()를 그대로 사용합니다.
@@ -594,7 +595,7 @@ def show_analysis_results():
         previous = st.session_state.get("categories", [])
         st.session_state["categories"] = [value for value in previous if value in categories]
         chosen_categories = st.multiselect("세부 부문 (선택하지 않을 시, 전체 부문 표시됨)", categories, key="categories")
-        kind_label = st.radio("Winners / Nominees", ["후보(Nominees)", "Winners"], key="kind")
+        kind_label = st.radio("Winners / Nominees", ["후보(Nominees)", "수상(Winners)"], key="kind")
         st.caption("Main은 4개의 부문을 대상으로, Sub는 2개의 부문을 대상으로 하는 분석입니다. \n또한 Sub에서는 그룹에 아시아인이 한 명이라도 있는 경우 인종 범주는 asian으로 재분류하였습니다.")
     if chosen_categories:
         scoped = scoped.loc[scoped["category"].isin(chosen_categories)]
@@ -677,7 +678,7 @@ def render_detail_tabs(tables, scoped, plot_races, groups, years, conversion, tr
                 x=alt.X("year:O", title="연도", axis=alt.Axis(labelAngle=-45)),
                 y=alt.Y("artist_count:Q", title="후보 아티스트 수", scale=alt.Scale(zero=True)),
                 color=race_color(plot_races), tooltip=["year:O", "race_ethnicity:N", "artist_count:Q"]
-            ).properties(title=group, height=300)
+            ).properties(title=group, height=400)
             st.altair_chart(chart, width="stretch")
     with records:
         st.subheader("인종별 비교표")
@@ -750,7 +751,10 @@ def main():
             key="chapter",
         )
 
-        st.divider()
+        st.caption(r"""[AI 활용 내역]   
+        웹스크래핑, 데이터 분석 및 시각화, 대시보드 구성에 있어 ChatGPT를 일부 활용하였습니다.""")
+
+
 
     if chapter == "1. 연구질문":
         show_research_question()
